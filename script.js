@@ -63,7 +63,7 @@ const rs=y=>{const g=()=>scrollTo({top:y,behavior:'instant'});g();requestAnimati
 function route(){if(curId!==null)POS[curId]=lastY;
 let id=history.state&&history.state.id;if(!id){id='e'+Date.now()+Math.random();history.replaceState({id},'')}
 const back=POS[id]!==undefined;curId=id;
-const[h0,sub]=location.hash.slice(1).split('/'),h=V.includes(h0)?h0:'accueil',same=h===cur;if(cur==='projets'&&h!=='projets')muteVideo();if(cur==='videos'&&h!=='videos')document.querySelectorAll('#videos video').forEach(v=>v.pause());vclose();cur=h;
+const[h0,sub]=location.hash.slice(1).split('/'),h=V.includes(h0)?h0:'accueil',same=h===cur;if(cur==='projets'&&h!=='projets')muteVideo();if(cur==='videos'&&h!=='videos')document.querySelectorAll('#videos video').forEach(v=>v.pause());cur=h;
 document.querySelectorAll('nav a.l').forEach(a=>a.classList.toggle('on',a.hash=='#'+h));
 document.querySelectorAll('.dm a').forEach(a=>a.classList.toggle('on',a.hash=='#'+h));
 dd.classList.toggle('sub',h!=='projets'&&PR.includes(h));
@@ -137,13 +137,4 @@ a.addEventListener('click',e=>{e.preventDefault();const lab=a.querySelector('b')
 const done=()=>{if(a._t)return;const old=lab.textContent;lab.textContent='Copié ✓';a.classList.add('copied');a._t=setTimeout(()=>{lab.textContent=old;a.classList.remove('copied');a._t=null},1800)};
 const legacy=()=>{const t=document.createElement('textarea');t.value=val;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(_){}t.remove();done()};
 if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(val).then(done,legacy);else legacy()})});
-/* lecteur YouTube dans le site, avec bouton « Regarder sur YouTube » (en ouverture locale : lien direct vers YouTube) */
-const vm=document.getElementById('vm'),vf=vm.querySelector('.vm-frame'),vy=vm.querySelector('.vm-yt');
-const vclose=()=>{vm.classList.remove('o');vf.innerHTML='';setTimeout(()=>{if(!vm.classList.contains('o'))vm.hidden=true},300)};
-document.addEventListener('click',e=>{const a=e.target.closest('#videos-youtube .yf');
-if(a){if(location.protocol==='file:')return;const m=a.href.match(/youtu\.be\/([\w-]+)/);if(!m)return;e.preventDefault();
-vf.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0" title="Lecteur YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-vy.href=a.href;vm.hidden=false;requestAnimationFrame(()=>vm.classList.add('o'))}
-else if(e.target.closest('.vm-x')||e.target===vm)vclose()});
-addEventListener('keydown',e=>{if(e.key==='Escape')vclose()});
 route();
