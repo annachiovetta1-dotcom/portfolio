@@ -437,18 +437,3 @@ nav{animation:navin .7s cubic-bezier(.2,.7,.2,1)}
 /* contact : retour visuel après copie */
 .ci.copied .cic{background:var(--c);color:var(--be)}
 .ci{cursor:pointer}
-/* lecteur YouTube intégré */
-.ys{cursor:pointer;background:#171717}
-.ys:focus-visible{outline:2px solid var(--or);outline-offset:3px}
-.ys:hover img{transform:scale(1.04)}
-.is-yt{cursor:default}.is-yt:hover img{transform:none}
-.gv iframe,.yf iframe{display:block;width:100%;height:100%;border:0;border-radius:inherit;background:#000}
-.yv .tx.yl{margin-top:2px}
-
-/* shorts : bouton lecture neutre, sans logo YouTube */
-.sp{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.9);color:#3e2723;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:transform .3s}
-.sp svg{width:26px;height:26px;margin-left:3px}
-.ys:hover .sp{transform:translate(-50%,-50%) scale(1.08)}
-.yo{position:absolute;inset:0;z-index:3;display:grid;place-items:center;border:0;padding:0;background:transparent;cursor:pointer;border-radius:inherit;color:#fff}
-.yo svg{width:64px;height:64px;padding:18px 16px 18px 20px;border-radius:50%;background:rgba(0,0,0,.5);opacity:0;transition:opacity .25s}
-.yo.on svg{opacity:1}

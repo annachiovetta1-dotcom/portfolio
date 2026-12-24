@@ -147,22 +147,3 @@ vy.href=a.href;vm.hidden=false;requestAnimationFrame(()=>vm.classList.add('o'))}
 else if(e.target.closest('.vm-x')||e.target===vm)vclose()});
 addEventListener('keydown',e=>{if(e.key==='Escape')vclose()});
 route();
-/* lecteur YouTube intégré : vidéos longues (lecteur YouTube complet) et shorts (lecteur épuré, sans lien ni logo) */
-(()=>{const old=[],SPI='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>';
-const stop=()=>{while(old.length){const o=old.pop();if(o.box._off)o.box._off();o.box.innerHTML=o.html;o.box.classList.remove('is-yt')}};
-const play=(box,id,short)=>{stop();old.push({box,html:box.innerHTML});box.classList.add('is-yt');
-const q=short?'&controls=0&iv_load_policy=3&fs=0&disablekb=1&enablejsapi=1'+(/^https?:/.test(location.origin)?'&origin='+encodeURIComponent(location.origin):''):'';
-box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1${q}" title="Lecteur vidéo" allow="autoplay; encrypted-media; picture-in-picture${short?'':'; fullscreen'}" ${short?'':'allowfullscreen '}referrerpolicy="strict-origin-when-cross-origin"></iframe>`+(short?`<button type="button" class="yo" aria-label="Lecture / pause">${SPI}</button>`:'');
-if(!short)return;
-const fr=box.querySelector('iframe'),bt=box.querySelector('.yo');let st=1;
-const cmd=f=>fr.contentWindow.postMessage(JSON.stringify({event:'command',func:f,args:[]}),'*');
-fr.addEventListener('load',()=>fr.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*'));
-const onm=e=>{if(e.source!==fr.contentWindow)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}
-const v=d&&(d.event==='onStateChange'?d.info:d.info&&d.info.playerState);if(v!=null){st=v;bt.classList.toggle('on',v===2||v===0)}};
-addEventListener('message',onm);box._off=()=>removeEventListener('message',onm);
-bt.addEventListener('click',e=>{e.stopPropagation();cmd(st===1?'pauseVideo':'playVideo')})};
-document.addEventListener('click',e=>{const f=e.target.closest('a.yf'),s=e.target.closest('.ys');
-if(f){const m=f.href.match(/youtu\.be\/([\w-]+)/);if(m){e.preventDefault();play(f,m[1])}}
-else if(s&&!s.classList.contains('is-yt'))play(s,s.dataset.yt,1)});
-document.addEventListener('keydown',e=>{const s=e.target.closest&&e.target.closest('.ys');if(s&&!s.classList.contains('is-yt')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();play(s,s.dataset.yt,1)}});
-addEventListener('hashchange',stop)})();
