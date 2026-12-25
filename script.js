@@ -57,7 +57,8 @@ document.addEventListener('click',e=>{if(!dd.contains(e.target))closeDd()});
 /* retour arrière : on mémorise la position de défilement de chaque entrée de l'historique et on la restaure */
 /* quitter la page Projets coupe le son de la vidéo */
 function muteVideo(){sb.setAttribute('aria-pressed','false');sb.title='Activer le son';sb.setAttribute('aria-label','Activer le son de la vidéo');pv.muted=true}
-if('IntersectionObserver' in window)new IntersectionObserver(en=>{if(!en[0].isIntersecting&&!pv.muted)muteVideo()}).observe(pv.closest('header')||pv);
+const hero=pv.closest('header')||pv;
+addEventListener('scroll',()=>{if(pv.muted)return;const r=hero.getBoundingClientRect();if(r.bottom<r.height*.5)muteVideo()},{passive:true});
 let cur=null,curId=null,lastY=0;const POS={};history.scrollRestoration='manual';
 addEventListener('scroll',()=>{lastY=scrollY},{passive:true});
 const rs=y=>{const g=()=>scrollTo({top:y,behavior:'instant'});g();requestAnimationFrame(g);setTimeout(g,150)};
